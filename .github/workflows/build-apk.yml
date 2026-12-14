@@ -15,15 +15,16 @@ jobs:
           mkdir -p www
           cp index.html www/index.html
 
-      - name: Установка Node.js и Java
+      - name: Установка Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - uses: actions/setup-java@v4
+      - name: Установка Java 21
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Создание проекта Capacitor Android
         run: |
